@@ -1,0 +1,69 @@
+{
+  "name": "santa-marta-tours",
+  "version": "2.0.0",
+  "description": "Sistema de gestión turística profesional para Santa Marta, Colombia - Producción Ready",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080 -o",
+    "dev": "npx live-server --port=8080 --open=index.html",
+    "test": "echo \"Tests not configured yet\" && exit 0",
+    "build": "echo \"Build process for minification and optimization\"",
+    "lint": "eslint js/*.js",
+    "format": "prettier --write \"**/*.{js,css,html,md}\"",
+    "validate": "html-validator --file=index.html --verbose",
+    "lighthouse": "lighthouse https://localhost:8080 --view",
+    "security": "npm audit && snyk test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paespa2/santa-marta.git"
+  },
+  "keywords": [
+    "tourism",
+    "santa-marta",
+    "colombia",
+    "travel",
+    "caribbean",
+    "tours",
+    "web-application",
+    "spa",
+    "javascript",
+    "html5",
+    "css3"
+  ],
+  "author": {
+    "name": "Santa Marta Tours Development Team",
+    "email": "dev@santamartatours.com",
+    "url": "https://santamartatours.com"
+  },
+  "license": "MIT",
+  "homepage": "https://santamartatours.com",
+  "bugs": {
+    "url": "https://github.com/paespa2/santa-marta/issues",
+    "email": "support@santamartatours.com"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.0",
+    "html-validator-cli": "^7.0.0",
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2",
+    "lighthouse": "^11.0.0"
+  },
+  "dependencies": {},
+  "browserslist": [
+    "last 2 versions",
+    "> 1%",
+    "not dead",
+    "not ie 11"
+  ],
+  "config": {
+    "port": 8080,
+    "host": "localhost"
+  },
+  "private": false
+}

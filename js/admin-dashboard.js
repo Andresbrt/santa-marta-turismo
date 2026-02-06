@@ -1584,4 +1584,8 @@ function guardarPaqueteEditado(event, paqueteId) {
 
 // Exportar para usar en perfil-admin.js
 window.abrirPanelAdminMejorado = abrirPanelAdminMejorado;
+window.abrirPanelAdmin = abrirPanelAdmin;
 window.adminDashboard = adminDashboard;
+window.editarDestino = editarDestino;
+window.eliminarDestino = eliminarDestino;
+window.cerrarModal = cerrarModal;

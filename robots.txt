@@ -1,0 +1,25 @@
+# Robots.txt para Santa Marta Tours
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /js/
+Disallow: /css/
+Disallow: /config.json
+
+# Sitemap
+Sitemap: https://santamartatours.com/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 10
+
+# Specific bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /

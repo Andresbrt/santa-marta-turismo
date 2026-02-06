@@ -590,3 +590,12 @@ function agregarEstilosPerfil() {
 
 // Llamar a funciones de estilo cuando se carga la página
 agregarEstilosPerfil();
+
+// Exportar funciones a window para disponibilidad global
+if (typeof window !== 'undefined') {
+    window.abrirPerfilUsuario = abrirPerfilUsuario;
+    window.cerrarModal = cerrarModal;
+    window.abrirEditarPerfil = abrirEditarPerfil;
+    window.guardarCambiosPerfil = guardarCambiosPerfil;
+    window.agregarEstilosPerfil = agregarEstilosPerfil;
+}

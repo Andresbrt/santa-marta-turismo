@@ -3,85 +3,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santa Marta - Destino Turístico Único</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>Santa Marta Tours - Descubre el Caribe Colombiano | Turismo en Santa Marta</title>
+    <meta name="description" content="Explora Santa Marta, Colombia. Playas paradisíacas, Parque Tayrona, Ciudad Perdida, Sierra Nevada. Tours y experiencias únicas en el Caribe colombiano. ¡Reserva ahora!">
+    <meta name="keywords" content="Santa Marta, turismo Colombia, Parque Tayrona, Ciudad Perdida, Sierra Nevada, playas Colombia, turismo caribe, tours Santa Marta">
+    <meta name="author" content="Santa Marta Tours">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://santamartatours.com/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://santamartatours.com/">
+    <meta property="og:title" content="Santa Marta Tours - Descubre el Caribe Colombiano">
+    <meta property="og:description" content="Explora las maravillas de Santa Marta: playas vírgenes, cultura indígena y aventuras inolvidables en Colombia.">
+    <meta property="og:image" content="https://santamartatours.com/images/og-image.jpg">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Santa Marta Tours">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://santamartatours.com/">
+    <meta name="twitter:title" content="Santa Marta Tours - Descubre el Caribe Colombiano">
+    <meta name="twitter:description" content="Explora las maravillas de Santa Marta: playas vírgenes, cultura indígena y aventuras inolvidables.">
+    <meta name="twitter:image" content="https://santamartatours.com/images/twitter-card.jpg">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- Geo Tags -->
+    <meta name="geo.region" content="CO-MAG">
+    <meta name="geo.placename" content="Santa Marta">
+    <meta name="geo.position" content="11.2408;-74.2005">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0D7377">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#0D7377">
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="js/destinos.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/perfil-admin.js"></script>
-    <script src="js/admin-dashboard.js"></script>
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TouristAgency",
+        "name": "Santa Marta Tours",
+        "description": "Agencia de turismo especializada en experiencias únicas en Santa Marta, Colombia",
+        "url": "https://santamartatours.com",
+        "telephone": "+57-5-421-1234",
+        "email": "info@santamartatours.com",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Calle Principal Centro",
+            "addressLocality": "Santa Marta",
+            "addressRegion": "Magdalena",
+            "postalCode": "470001",
+            "addressCountry": "CO"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "11.2408",
+            "longitude": "-74.2005"
+        },
+        "areaServed": {
+            "@type": "City",
+            "name": "Santa Marta"
+        },
+        "sameAs": [
+            "https://facebook.com/santamartatours",
+            "https://instagram.com/santamartatours",
+            "https://twitter.com/santamartatours"
+        ]
+    }
+    </script>
+    
+    <!-- Scripts (Defer for performance) -->
+    <!-- Nueva Arquitectura MVC -->
+    <!-- 1. Configuración -->
+    <script src="js/config/constants.js"></script>
+    
+    <!-- 2. Utilidades -->
+    <script src="js/utils/security.js"></script>
+    <script src="js/utils/validators.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/notifications.js"></script>
+    
+    <!-- 3. Modelos -->
+    <script src="js/models/User.js"></script>
+    <script src="js/models/Destination.js"></script>
+    
+    <!-- 4. Servicios -->
+    <script src="js/services/StorageService.js"></script>
+    <script src="js/services/AuthService.js"></script>
+    <script src="js/services/DestinationService.js"></script>
+    <script src="js/services/BookingService.js"></script>
+    <script src="js/services/CartService.js"></script>
+    <script src="js/services/ReviewService.js"></script>
+    <script src="js/services/FavoritesService.js"></script>
+    <script src="js/services/PaymentService.js"></script>
+    <script src="js/services/LocalizationService.js"></script>
+    <script src="js/services/ThemeService.js"></script>
+    
+    <!-- 5. Controladores -->
+    <script src="js/controllers/AuthController.js"></script>
+    <script src="js/controllers/DestinationController.js"></script>
+    
+    <!-- 6. App Principal -->
+    <script src="js/app.js" defer></script>
+    
+    <!-- Scripts Legacy (compatibilidad temporal) -->
+    <script src="js/auth.js" defer></script>
+    <script src="js/perfil-admin.js" defer></script>
+    <script src="js/admin-dashboard.js" defer></script>
 </head>
 <body>
     <!-- Navegación -->
-    <nav class="navbar">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
         <div class="container">
-            <div class="logo">
-                <i class="fas fa-mountain"></i>
+            <div class="logo" aria-label="Logo Santa Marta Tours">
+                <i class="fas fa-mountain" aria-hidden="true"></i>
                 <span>Santa Marta Tours</span>
             </div>
-            <ul class="nav-menu">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#destinos">Destinos</a></li>
-                <li><a href="#actividades">Actividades</a></li>
-                <li><a href="#galeria">Galería</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#inicio" role="menuitem" aria-label="Ir a inicio">Inicio</a></li>
+                <li role="none"><a href="#destinos" role="menuitem" aria-label="Ver destinos">Destinos</a></li>
+                <li role="none"><a href="#actividades" role="menuitem" aria-label="Ver actividades">Actividades</a></li>
+                <li role="none"><a href="#galeria" role="menuitem" aria-label="Ver galería">Galería</a></li>
+                <li role="none"><a href="#contacto" role="menuitem" aria-label="Ir a contacto">Contacto</a></li>
             </ul>
-            <div class="auth-buttons">
-                <button class="btn-auth-login" onclick="abrirLoginModal()" id="btnLogin">Iniciar Sesión</button>
-                <button class="btn-auth-register" onclick="abrirRegistroModal()" id="btnRegister">Registrarse</button>
-                <div class="user-menu" id="userMenu">
-                    <button class="btn-user-toggle" id="btnUserToggle" title="Menú de usuario">
-                        <i class="fas fa-user-circle"></i>
+            <div class="auth-buttons" role="group" aria-label="Botones de autenticación">
+                <!-- Botón de Carrito -->
+                <button class="btn-cart" id="btnCart" title="Ver carrito" aria-label="Ver carrito de compras">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+
+                <!-- Selector de Idioma -->
+                <select id="languageSelector" class="btn-selector" title="Seleccionar idioma" aria-label="Seleccionar idioma">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="pt">🇧🇷 Português</option>
+                </select>
+
+                <!-- Botón de Tema -->
+                <button class="btn-theme" id="btnTheme" title="Cambiar tema" aria-label="Cambiar entre tema oscuro y claro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+
+                <button class="btn-auth-login" id="btnLogin" aria-label="Abrir modal de inicio de sesión">Iniciar Sesión</button>
+                <button class="btn-auth-register" id="btnRegister" aria-label="Abrir modal de registro">Registrarse</button>
+                <div class="user-menu" id="userMenu" aria-label="Menú de usuario">
+                    <button class="btn-user-toggle" id="btnUserToggle" title="Menú de usuario" aria-haspopup="true" aria-expanded="false" aria-label="Abrir menú de usuario">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i>
                         <span id="userName"></span>
                     </button>
-                    <div class="user-dropdown">
-                        <a href="#" onclick="abrirPerfilUsuario(); return false;">👤 Mi Perfil</a>
-                        <a href="#" id="menuAdmin" onclick="abrirPanelAdmin(); return false;">⚙️ Panel Admin</a>
-                        <hr>
-                        <a href="#" onclick="auth.logout(); location.reload(); return false;">🚪 Cerrar Sesión</a>
+                    <div class="user-dropdown" role="menu" aria-label="Opciones de usuario">
+                        <a href="#" id="linkMiPerfil" role="menuitem">👤 Mi Perfil</a>
+                        <a href="#" id="linkPanelAdmin" role="menuitem">⚙️ Panel Admin</a>
+                        <a href="#" id="linkMisReservas" role="menuitem">📅 Mis Reservas</a>
+                        <hr aria-hidden="true">
+                        <a href="#" id="linkCerrarSesion" role="menuitem">🚪 Cerrar Sesión</a>
                     </div>
                 </div>
             </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" aria-label="Abrir menú de navegación móvil" aria-expanded="false" aria-controls="nav-menu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero" id="inicio">
+    <header class="hero" id="inicio" role="banner">
         <div class="hero-content">
             <h1 class="hero-title">Bienvenido a Santa Marta</h1>
             <p class="hero-subtitle">Descubre la magia del Caribe colombiano</p>
-            <button class="btn btn-primary" onclick="document.getElementById('destinos').scrollIntoView({behavior: 'smooth'})">
+            <button class="btn btn-primary" onclick="document.getElementById('destinos').scrollIntoView({behavior: 'smooth'})" aria-label="Explorar destinos de Santa Marta">
                 Explorar Ahora
             </button>
         </div>
-        <div class="hero-overlay"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
     </header>
 
     <!-- Sobre Santa Marta -->
-    <section class="about" id="sobre">
+    <section class="about" id="sobre" aria-labelledby="about-heading">
         <div class="container">
-            <h2>Sobre Santa Marta</h2>
+            <h2 id="about-heading">Sobre Santa Marta</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p>Santa Marta es la ciudad costera más antigua de Sudamérica, ubicada en el departamento del Magdalena, Colombia. Con sus playas vírgenes, montañas nevadas y selva amazónica, es un destino único que combina naturaleza, cultura e historia.</p>
                     <p>Con más de 470 años de historia, Santa Marta es puerta de entrada a maravillas naturales como la Ciudad Perdida, el Parque Nacional Tayrona y la Sierra Nevada.</p>
                 </div>
-                <div class="stats">
-                    <div class="stat-box">
-                        <h3>470+</h3>
+                <div class="stats" role="list" aria-label="Estadísticas de Santa Marta">
+                    <div class="stat-box" role="listitem">
+                        <h3 aria-label="470 años de historia">470+</h3>
                         <p>Años de Historia</p>
                     </div>
-                    <div class="stat-box">
-                        <h3>22°C</h3>
+                    <div class="stat-box" role="listitem">
+                        <h3 aria-label="22 grados Celsius temperatura promedio">22°C</h3>
                         <p>Temperatura Promedio</p>
                     </div>
-                    <div class="stat-box">
-                        <h3>50+</h3>
+                    <div class="stat-box" role="listitem">
+                        <h3 aria-label="50 playas hermosas">50+</h3>
                         <p>Playas Hermosas</p>
                     </div>
                 </div>
@@ -93,7 +227,7 @@
     <section class="destinos" id="destinos">
         <div class="container">
             <h2>Destinos Principales</h2>
-            <div class="destinos-grid">
+            <div class="destinos-grid" id="destinosGrid">
                 <!-- Los destinos activos se cargarán aquí dinámicamente -->
             </div>
         </div>
@@ -256,36 +390,5 @@
             </div>
         </div>
     </footer>
-
-    <script src="js/script.js"></script>
-    <script>
-        // Inicializar autenticación al cargar la página
-        document.addEventListener('DOMContentLoaded', function() {
-            // Actualizar UI de autenticación
-            setTimeout(actualizarUIAutenticacion, 500);
-            
-            // Configurar event listener para el toggle de menú de usuario
-            const btnUserToggle = document.getElementById('btnUserToggle');
-            if (btnUserToggle) {
-                btnUserToggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const dropdown = this.parentElement.querySelector('.user-dropdown');
-                    if (dropdown) {
-                        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-                    }
-                });
-            }
-            
-            // Cerrar dropdown al hacer click fuera
-            document.addEventListener('click', function(e) {
-                const userMenus = document.querySelectorAll('.user-dropdown');
-                userMenus.forEach(menu => {
-                    if (!menu.parentElement.contains(e.target)) {
-                        menu.style.display = 'none';
-                    }
-                });
-            });
-        });
-    </script>
 </body>
 </html>

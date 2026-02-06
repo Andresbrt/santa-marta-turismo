@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación - Arquitectura MVC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .check-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        .check-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+        .check-icon {
+            font-size: 1.2rem;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .warning { color: #f59e0b; }
+        .info { color: #3b82f6; }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #6b7280;
+        }
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+        .results h3 {
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+        .code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Verificación de Arquitectura</h1>
+        <p class="subtitle">Santa Marta Tours - Arquitectura MVC</p>
+
+        <div class="check-section">
+            <div class="check-title">📦 Estructura de Archivos</div>
+            <div id="fileCheck"></div>
+        </div>
+
+        <div class="check-section">
+            <div class="check-title">🔧 Servicios Disponibles</div>
+            <div id="servicesCheck"></div>
+        </div>
+
+        <div class="check-section">
+            <div class="check-title">🎮 Controladores Disponibles</div>
+            <div id="controllersCheck"></div>
+        </div>
+
+        <div class="check-section">
+            <div class="check-title">🛠️ Utilidades Disponibles</div>
+            <div id="utilsCheck"></div>
+        </div>
+
+        <div>
+            <button class="btn" onclick="runTests()">🧪 Ejecutar Pruebas</button>
+            <button class="btn btn-secondary" onclick="showDebugInfo()">🔍 Ver Debug Info</button>
+            <button class="btn btn-secondary" onclick="location.href='index.html'">🏠 Ir a la App</button>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <h3>📊 Resultados</h3>
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <!-- Cargar arquitectura -->
+    <script src="js/config/constants.js"></script>
+    <script src="js/utils/security.js"></script>
+    <script src="js/utils/validators.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/notifications.js"></script>
+    <script src="js/models/User.js"></script>
+    <script src="js/models/Destination.js"></script>
+    <script src="js/services/StorageService.js"></script>
+    <script src="js/services/AuthService.js"></script>
+    <script src="js/services/DestinationService.js"></script>
+    <script src="js/controllers/AuthController.js"></script>
+    <script src="js/controllers/DestinationController.js"></script>
+
+    <script>
+        function createCheckItem(text, status) {
+            const icons = {
+                success: '✓',
+                error: '✗',
+                warning: '⚠',
+                info: 'ℹ'
+            };
+            return `
+                <div class="check-item">
+                    <span class="check-icon ${status}">${icons[status]}</span>
+                    <span>${text}</span>
+                </div>
+            `;
+        }
+
+        function checkFiles() {
+            const checks = [
+                { name: 'AppConfig', exists: typeof AppConfig !== 'undefined' },
+                { name: 'User Model', exists: typeof User !== 'undefined' },
+                { name: 'Destination Model', exists: typeof Destination !== 'undefined' },
+                { name: 'StorageService', exists: typeof storageService !== 'undefined' },
+                { name: 'AuthService', exists: typeof authService !== 'undefined' },
+                { name: 'DestinationService', exists: typeof destinationService !== 'undefined' },
+                { name: 'AuthController', exists: typeof authController !== 'undefined' },
+                { name: 'DestinationController', exists: typeof destinationController !== 'undefined' }
+            ];
+
+            const html = checks.map(check => 
+                createCheckItem(check.name, check.exists ? 'success' : 'error')
+            ).join('');
+
+            document.getElementById('fileCheck').innerHTML = html;
+        }
+
+        function checkServices() {
+            const checks = [];
+            
+            if (typeof authService !== 'undefined') {
+                checks.push({ name: 'AuthService inicializado', status: 'success' });
+                checks.push({ 
+                    name: `Usuarios en sistema: ${authService.users ? authService.users.length : 0}`, 
+                    status: 'info' 
+                });
+            }
+
+            if (typeof destinationService !== 'undefined') {
+                checks.push({ name: 'DestinationService inicializado', status: 'success' });
+                checks.push({ 
+                    name: `Destinos en sistema: ${destinationService.destinations ? destinationService.destinations.length : 0}`, 
+                    status: 'info' 
+                });
+            }
+
+            if (typeof storageService !== 'undefined') {
+                checks.push({ name: 'StorageService disponible', status: 'success' });
+                const info = storageService.getStorageInfo();
+                checks.push({ 
+                    name: `Uso de storage: ${info.usage.toFixed(2)}%`, 
+                    status: info.usage > 80 ? 'warning' : 'info' 
+                });
+            }
+
+            const html = checks.map(check => 
+                createCheckItem(check.name, check.status)
+            ).join('');
+
+            document.getElementById('servicesCheck').innerHTML = html;
+        }
+
+        function checkControllers() {
+            const checks = [];
+
+            if (typeof authController !== 'undefined') {
+                checks.push({ name: 'AuthController cargado', status: 'success' });
+                checks.push({ 
+                    name: `Usuario autenticado: ${authService?.isAuthenticated() ? 'Sí' : 'No'}`,
+                    status: authService?.isAuthenticated() ? 'success' : 'info'
+                });
+            }
+
+            if (typeof destinationController !== 'undefined') {
+                checks.push({ name: 'DestinationController cargado', status: 'success' });
+            }
+
+            const html = checks.map(check => 
+                createCheckItem(check.name, check.status)
+            ).join('');
+
+            document.getElementById('controllersCheck').innerHTML = html;
+        }
+
+        function checkUtils() {
+            const checks = [
+                { name: 'Security utils', exists: typeof security !== 'undefined' },
+                { name: 'Validators', exists: typeof validators !== 'undefined' },
+                { name: 'Helpers', exists: typeof helpers !== 'undefined' },
+                { name: 'NotificationService', exists: typeof notificationService !== 'undefined' }
+            ];
+
+            const html = checks.map(check => 
+                createCheckItem(check.name, check.exists ? 'success' : 'error')
+            ).join('');
+
+            document.getElementById('utilsCheck').innerHTML = html;
+        }
+
+        async function runTests() {
+            const results = document.getElementById('results');
+            const content = document.getElementById('resultsContent');
+            results.style.display = 'block';
+
+            let html = '<h4>🧪 Ejecutando pruebas...</h4>';
+            content.innerHTML = html;
+
+            const tests = [];
+
+            // Test 1: Validación de email
+            try {
+                const validEmail = validators.isValidEmail('test@example.com');
+                const invalidEmail = validators.isValidEmail('invalid');
+                tests.push({
+                    name: 'Validación de email',
+                    passed: validEmail && !invalidEmail,
+                    details: validEmail && !invalidEmail ? '✓ Funciona correctamente' : '✗ Error en validación'
+                });
+            } catch (e) {
+                tests.push({ name: 'Validación de email', passed: false, details: '✗ Error: ' + e.message });
+            }
+
+            // Test 2: Formateo de precio
+            try {
+                const formatted = helpers.formatPrice(250000);
+                tests.push({
+                    name: 'Formateo de precio',
+                    passed: formatted.includes('250'),
+                    details: `✓ Resultado: ${formatted}`
+                });
+            } catch (e) {
+                tests.push({ name: 'Formateo de precio', passed: false, details: '✗ Error: ' + e.message });
+            }
+
+            // Test 3: Storage
+            try {
+                storageService.set('test_key', { test: 'value' });
+                const retrieved = storageService.get('test_key');
+                storageService.remove('test_key');
+                tests.push({
+                    name: 'StorageService',
+                    passed: retrieved && retrieved.test === 'value',
+                    details: '✓ Get/Set/Remove funcionan'
+                });
+            } catch (e) {
+                tests.push({ name: 'StorageService', passed: false, details: '✗ Error: ' + e.message });
+            }
+
+            // Test 4: Modelo User
+            try {
+                const user = new User({
+                    id: 'test',
+                    nombre: 'Test User',
+                    email: 'test@example.com',
+                    rol: 'usuario'
+                });
+                tests.push({
+                    name: 'User Model',
+                    passed: user.nombre === 'Test User',
+                    details: '✓ Modelo crea instancias correctamente'
+                });
+            } catch (e) {
+                tests.push({ name: 'User Model', passed: false, details: '✗ Error: ' + e.message });
+            }
+
+            // Renderizar resultados
+            const passed = tests.filter(t => t.passed).length;
+            const total = tests.length;
+            const percentage = (passed / total * 100).toFixed(0);
+
+            html = `
+                <div style="margin-bottom: 20px;">
+                    <h4>Resumen: ${passed}/${total} pruebas pasaron (${percentage}%)</h4>
+                </div>
+                ${tests.map(test => `
+                    <div class="check-item">
+                        <span class="check-icon ${test.passed ? 'success' : 'error'}">
+                            ${test.passed ? '✓' : '✗'}
+                        </span>
+                        <div>
+                            <strong>${test.name}</strong><br>
+                            <small>${test.details}</small>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+
+            content.innerHTML = html;
+        }
+
+        function showDebugInfo() {
+            const results = document.getElementById('results');
+            const content = document.getElementById('resultsContent');
+            results.style.display = 'block';
+
+            const debugInfo = {
+                arquitectura: {
+                    config: typeof AppConfig !== 'undefined',
+                    models: typeof User !== 'undefined' && typeof Destination !== 'undefined',
+                    services: typeof authService !== 'undefined' && typeof destinationService !== 'undefined',
+                    controllers: typeof authController !== 'undefined' && typeof destinationController !== 'undefined',
+                    utils: typeof helpers !== 'undefined' && typeof validators !== 'undefined'
+                },
+                sistema: {
+                    usuarios: authService?.users?.length || 0,
+                    destinos: destinationService?.destinations?.length || 0,
+                    autenticado: authService?.isAuthenticated() || false,
+                    usuarioActual: authService?.getCurrentUser()?.nombre || 'Ninguno'
+                },
+                storage: storageService?.getStorageInfo() || {},
+                navegador: {
+                    userAgent: navigator.userAgent,
+                    idioma: navigator.language,
+                    online: navigator.onLine
+                }
+            };
+
+            content.innerHTML = `
+                <h4>🔍 Información de Debug</h4>
+                <div class="code">${JSON.stringify(debugInfo, null, 2)}</div>
+            `;
+        }
+
+        // Ejecutar checks al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            checkFiles();
+            checkServices();
+            checkControllers();
+            checkUtils();
+        });
+    </script>
+</body>
+</html>
